@@ -388,7 +388,8 @@
   const memberSub = (m) => {
     const st = stateOf(m);
     const card = m.barcode ? (C().plasticNo(m.barcode) ? ' · 🪪 №' + esc(C().plasticNo(m.barcode)) : '') : '';
-    return (st.state === 'pending' ? 'Обрав: ' + esc(m.desired_plan || 'абонемент не вказано') : esc(m.plan || '—') + ' · до ' + fmtD(m.valid_to)) + card;
+    const sent = m.created_at ? ' · подано ' + new Date(m.created_at).toLocaleString('uk-UA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    return (st.state === 'pending' ? 'Обрав: ' + esc(m.desired_plan || 'абонемент не вказано') + sent : esc(m.plan || '—') + ' · до ' + fmtD(m.valid_to)) + card;
   };
   const pillText = (st) => (st.state === 'pending' ? 'Нова реєстрація' : st.state === 'expired' ? 'Неактивна' : st.state === 'soon' ? (st.left === 0 ? 'Останній день' : `Ще ${st.left} ${plural(st.left, ['день', 'дні', 'днів'])}`) : 'Активна');
   const pill = (m) => { const st = stateOf(m); return `<span class="xc-pill xc-st-${st.state}">${pillText(st)}</span>`; };
