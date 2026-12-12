@@ -4,7 +4,7 @@
    свіжість (кеш — лише запасний варіант офлайн), тож оновлення сайту
    видно одразу. Бібліотеки з CDN мають версію в адресі — їх беремо з
    кешу. Запити до Supabase, EmailJS та інших сайтів не чіпаємо. */
-const CACHE = 'xfit-v30'; // змінюй версію, коли міняєш сам sw.js
+const CACHE = 'xfit-v31'; // змінюй версію, коли міняєш сам sw.js
 const CORE = [
   './',
   'index.html',
@@ -15,7 +15,7 @@ const CORE = [
   'css/train.css?v=6',
   'js/train.js?v=7',
   'card.html',
-  'css/card.css?v=16',
+  'css/card.css?v=17',
   'js/card.js?v=18',
   'js/scanner.js?v=2',
   'js/gallery.js?v=2',

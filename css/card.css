@@ -268,7 +268,7 @@ body.scan-open{ overflow:hidden; }
 .xc-line svg{ width: 3.4cqw; height: 3.4cqw; fill: var(--xc-lime); flex:none; }
 .xc-vbar{ position:absolute; right: 6cqw; top: 5cqw; bottom: 5cqw; width: 13cqw; height:auto; margin:0; padding:0; border-radius: 1.6cqw; background:#fff; overflow:hidden; display:block; }
 .xc-vbar__in{
-  position:absolute; left:50%; top:50%; width: 50cqw; height: 11cqw; transform: translate(-50%, -50%) rotate(90deg);
+  position:absolute; left:50%; top:50%; width: 50cqw; height: 11cqw; transform: translate(-50%, -50%) rotate(-90deg);
   display:flex; flex-direction:column; align-items:stretch; gap: .4cqw; padding: .8cqw 0 .6cqw;
 }
 .xc-vbar__in svg{ width:100%; flex:1; min-height:0; }
