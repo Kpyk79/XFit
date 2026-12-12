@@ -498,8 +498,17 @@
       const pageName = A().gym ? 'сторінки XFit ' + nameOf(A().gym) : 'головної сторінки';
       const canReset = isOwner() || A().gym === role.gym;
       const admins = isOwner() && A().isRemote ? `<section class="xc-panel" style="margin-top:14px"><div class="xc-ph"><h2>Адміністратори залів</h2></div>
-          <p class="xc-mut" style="margin:0 0 12px;font-size:13.5px">Власник бачить обидва зали. Адміністратор залу — лише клієнтів, заявки й сторінку свого залу. Новий акаунт: Supabase → Authentication → Users → <b>Add user</b> (email і пароль, «Auto Confirm User») — потім признач йому зал тут.</p>
-          <div class="xc-list" id="xcAdmins">${adminsHtml()}</div></section>` : '';
+          <p class="xc-mut" style="margin:0 0 12px;font-size:13.5px">Власник бачить обидва зали. Адміністратор залу — лише клієнтів, заявки й сторінку свого залу.</p>
+          <div class="xc-list" id="xcAdmins">${adminsHtml()}</div>
+          <form class="xc-form xc-newadmin" id="xcNewAdmin" novalidate>
+            <div class="xc-ph" style="margin-top:6px"><h2 style="font-size:15px">Додати адміністратора</h2></div>
+            <div class="xc-two"><label class="xc-field"><span>Email</span><input name="email" type="email" autocomplete="off" placeholder="admin@gmail.com" required></label>
+            <label class="xc-field"><span>Зал</span><select name="role"><option value="podilsk">Адміністратор Подільська</option><option value="balta">Адміністратор Балти</option><option value="owner">Власник — усі зали</option></select></label></div>
+            <label class="xc-field"><span>Тимчасовий пароль</span><div style="display:flex;gap:8px"><input name="password" type="text" autocomplete="off" minlength="8" placeholder="щонайменше 8 символів" style="flex:1" required><button type="button" class="xc-btn" data-act="genPass">Згенерувати</button></div></label>
+            <p class="xc-err" id="xcNewAdminErr"></p>
+            <button class="xc-btn xc-btn--pri" type="submit">${ic('plus')}Створити акаунт</button>
+            <div id="xcNewAdminDone"></div>
+          </form></section>` : '';
       return top(role.email ? esc(role.email) : 'Обліковий запис і сайт', 'Налаштування')
         + localNote()
         + `<div class="xc-grid2" style="margin-top:0">
@@ -622,6 +631,35 @@
       insta[g] = id;
       toast(id ? 'Instagram-стрічку збережено ✓ — уже на сайті' : 'Блок Instagram вимкнено');
       render();
+    });
+    const na = $('#xcNewAdmin');
+    if (na) na.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#xcNewAdminErr');
+      const email = na.email.value.trim().toLowerCase();
+      const password = na.password.value;
+      const r = na.role.value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Перевір email.'; return; }
+      if (password.length < 8) { err.textContent = 'Пароль — щонайменше 8 символів. Натисни «Згенерувати».'; return; }
+      err.textContent = '';
+      const btn = na.querySelector('button[type=submit]');
+      btn.disabled = true;
+      let res;
+      try { res = await A().sb.functions.invoke('create-admin', { body: { email, password, role: r } }); } catch (x) { res = { error: x }; }
+      btn.disabled = false;
+      if (res.error) {
+        let code = '';
+        try { code = (await res.error.context.json()).error; } catch (x) { /* немає тіла */ }
+        err.textContent = code === 'exists' ? 'Акаунт із цим email уже є — признач йому зал у списку вище.'
+          : code === 'forbidden' ? 'Додавати адміністраторів може лише власник.'
+          : /Failed to send|not found|404/i.test(String(res.error.message)) ? 'Функція створення акаунтів ще не встановлена на сервері.'
+          : 'Не вдалося створити акаунт. Спробуй ще раз.';
+        return;
+      }
+      $('#xcNewAdminDone').innerHTML = `<div class="xc-result xc-result--active" style="margin-top:10px"><b>✓ Акаунт створено</b><span>Передай адміністратору дані для входу (пароль більше ніде не показується):</span><span class="xc-num">${esc(email)} · ${esc(password)}</span><button type="button" class="xc-btn xc-btn--sm" style="margin-top:8px" data-copy="${esc('Вхід в адмінку XFit: https://xfit.com.ua (5 разів натиснути на логотип). Email: ' + email + ' · Пароль: ' + password + ' — зміни пароль у «Налаштуваннях».')}">${ic('copy')}Скопіювати для адміністратора</button></div>`;
+      na.email.value = ''; na.password.value = '';
+      admins = null; loadAdmins();
+      toast(email + ': акаунт створено');
     });
     const pw = $('#xcPw');
     if (pw) pw.addEventListener('submit', async (e) => {
@@ -1164,6 +1202,12 @@
       case 'close': closeDrawer(); break;
       case 'reload': loadAll(); go(current, true); break;
       case 'refresh': await refreshLeads(); render(); toast('Оновлено'); break;
+      case 'genPass': {
+        const abc = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const r = crypto.getRandomValues(new Uint32Array(10));
+        $('#xcNewAdmin [name=password]').value = Array.from(r, (x) => abc[x % abc.length]).join('');
+        break;
+      }
       case 'new': memberForm(null); break;
       case 'check': checkDrawer(); break;
       case 'scan': startScan(); break;
