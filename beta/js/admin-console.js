@@ -592,7 +592,7 @@
       const r = !a.has_access ? 'none' : a.gym || 'owner';
       const self = a.email === role.email;
       return `<div class="xc-row xc-row--admin"><div class="xc-av xc-av--plain">${esc(initials(a.email))}</div><div class="t"><div class="n">${esc(a.email)}${self ? ' <span class="xc-mut" style="font-weight:500">· це ти</span>' : ''}</div><div class="s">${a.last_sign_in ? 'входив ' + ago(a.last_sign_in) + ' тому' : 'ще не входив'}</div></div>
-        <select class="xc-role" data-admin-email="${esc(a.email)}" ${self ? 'disabled' : ''} aria-label="Роль ${esc(a.email)}">${ROLE_NAMES.map(([k, n]) => `<option value="${k}"${k === r ? ' selected' : ''}>${n}</option>`).join('')}</select></div>`;
+        <select class="xc-role" data-admin-email="${esc(a.email)}" ${self ? 'disabled' : ''} aria-label="Роль ${esc(a.email)}">${ROLE_NAMES.map(([k, n]) => `<option value="${k}"${k === r ? ' selected' : ''}>${n}</option>`).join('')}</select>${self ? '' : `<button type="button" class="xc-btn xc-btn--sm xc-btn--ghost xc-btn--danger" data-act="delAdmin" data-id="${esc(a.email)}" title="Видалити акаунт" aria-label="Видалити акаунт ${esc(a.email)}">${ic('trash')}</button>`}</div>`;
     }).join('') || '<div class="xc-empty">Акаунтів не знайдено</div>';
   }
   async function loadAdmins() {
@@ -1202,6 +1202,28 @@
       case 'close': closeDrawer(); break;
       case 'reload': loadAll(); go(current, true); break;
       case 'refresh': await refreshLeads(); render(); toast('Оновлено'); break;
+      case 'delAdmin': {
+        // перше натискання — підтвердження, друге — видалення
+        if (!el.classList.contains('is-confirm')) {
+          el.classList.add('is-confirm'); el.innerHTML = 'Так, видалити';
+          setTimeout(() => { if (el.isConnected) { el.classList.remove('is-confirm'); el.innerHTML = ic('trash'); } }, 4000);
+          break;
+        }
+        el.disabled = true;
+        let res;
+        try { res = await A().sb.functions.invoke('create-admin', { body: { action: 'delete', email: id } }); } catch (x) { res = { error: x }; }
+        if (res.error) {
+          let code = '';
+          try { code = (await res.error.context.json()).error; } catch (x) { /* немає тіла */ }
+          el.disabled = false;
+          toast(code === 'last_owner' ? 'Не можна видалити єдиного власника' : code === 'self' ? 'Себе видалити не можна'
+            : code === 'forbidden' ? 'Видаляти адміністраторів може лише власник' : 'Не вдалося видалити акаунт — онови функцію create-admin на сервері');
+          break;
+        }
+        toast(id + ': акаунт видалено');
+        admins = null; loadAdmins();
+        break;
+      }
       case 'genPass': {
         const abc = 'abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         const r = crypto.getRandomValues(new Uint32Array(10));
