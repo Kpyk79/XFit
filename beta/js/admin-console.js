@@ -68,6 +68,9 @@
     return d < 30 ? d + ' дн' : fmtD(iso);
   }
 
+  // «5 хв тому», «щойно» або дата («29 жовт.») — без «тому» після дати
+  const agoText = (iso) => { const r = ago(iso); return /^\d+ (хв|год|дн)$/.test(r) ? r + ' тому' : r; };
+
   /* ---------- Стан ---------- */
   let built = false;
   let current = store.get('xc_section') || 'overview';
@@ -591,7 +594,7 @@
     return admins.list.map((a) => {
       const r = !a.has_access ? 'none' : a.gym || 'owner';
       const self = a.email === role.email;
-      return `<div class="xc-row xc-row--admin"><div class="xc-av xc-av--plain">${esc(initials(a.email))}</div><div class="t"><div class="n">${esc(a.email)}${self ? ' <span class="xc-mut" style="font-weight:500">· це ти</span>' : ''}</div><div class="s">${a.last_sign_in ? 'входив ' + ago(a.last_sign_in) + ' тому' : 'ще не входив'}</div></div>
+      return `<div class="xc-row xc-row--admin"><div class="xc-av xc-av--plain">${esc(initials(a.email))}</div><div class="t"><div class="n">${esc(a.email)}${self ? ' <span class="xc-mut" style="font-weight:500">· це ти</span>' : ''}</div><div class="s">${a.last_sign_in ? 'входив ' + agoText(a.last_sign_in) : 'ще не входив'}</div></div>
         <select class="xc-role" data-admin-email="${esc(a.email)}" ${self ? 'disabled' : ''} aria-label="Роль ${esc(a.email)}">${ROLE_NAMES.map(([k, n]) => `<option value="${k}"${k === r ? ' selected' : ''}>${n}</option>`).join('')}</select>${self ? '' : `<button type="button" class="xc-btn xc-btn--sm xc-btn--ghost xc-btn--danger" data-act="delAdmin" data-id="${esc(a.email)}" title="Видалити акаунт" aria-label="Видалити акаунт ${esc(a.email)}">${ic('trash')}</button>`}</div>`;
     }).join('') || '<div class="xc-empty">Акаунтів не знайдено</div>';
   }
