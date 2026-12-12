@@ -328,8 +328,9 @@
   }
   const memberSub = (m) => {
     const st = stateOf(m);
-    const card = m.barcode ? (C().plasticNo(m.barcode) ? ' · 🪪 №' + esc(C().plasticNo(m.barcode)) : '') : '';
-    return (st.state === 'pending' ? 'Обрав: ' + esc(m.desired_plan || 'абонемент не вказано') : esc(m.plan || '—') + ' · до ' + fmtD(m.valid_to)) + card;
+    const card = m.barcode ? (C().plasticNo(m.barcode) ? ' · пластикова карта №' + esc(C().plasticNo(m.barcode)) : '') : '';
+    const sent = m.created_at ? ' · подано ' + new Date(m.created_at).toLocaleString('uk-UA', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
+    return (st.state === 'pending' ? 'Обрав: ' + esc(m.desired_plan || 'абонемент не вказано') + sent : esc(m.plan || '—') + ' · до ' + fmtD(m.valid_to)) + card;
   };
   const pillText = (st) => (st.state === 'pending' ? 'Нова реєстрація' : st.state === 'expired' ? 'Неактивна' : st.state === 'soon' ? (st.left === 0 ? 'Останній день' : `Ще ${st.left} ${plural(st.left, ['день', 'дні', 'днів'])}`) : 'Активна');
   const pill = (m) => { const st = stateOf(m); return `<span class="xc-pill xc-st-${st.state}">${pillText(st)}</span>`; };
@@ -500,7 +501,7 @@
         <dt>Абонемент</dt><dd>${st.state === 'pending' ? 'обрав: ' + esc(m.desired_plan || '—') : esc(m.plan || '—')}</dd>
         <dt>Діє</dt><dd class="xc-num">${m.valid_to ? fmtD(m.valid_from) + ' — ' + fmtD(m.valid_to) : 'після оплати'}</dd>
         ${m.gym ? `<dt>Зал</dt><dd>${esc(m.gym)}</dd>` : ''}
-        <dt>Карта</dt><dd class="xc-num">${plastic ? '🪪 №' + esc(plastic) + ' · ' : ''}${esc(m.barcode ? C().fmtBarcode(m.barcode) : C().groupNumber(m.card_number))}</dd>
+        <dt>Карта</dt><dd class="xc-num">${plastic ? 'пластикова №' + esc(plastic) + ' · ' : ''}${esc(m.barcode ? C().fmtBarcode(m.barcode) : C().groupNumber(m.card_number))}</dd>
         ${m.birth_date ? `<dt>Народження</dt><dd class="xc-num">${fmtD(m.birth_date)}</dd>` : ''}
         <dt>Прийшов</dt><dd>${esc(SOURCES[sourceOf(m)] || sourceOf(m))}${inviter(m) ? ' · ' + esc(inviter(m).full_name) : ''}</dd>
         ${m.notes ? `<dt>Нотатка</dt><dd>${esc(m.notes)}</dd>` : ''}</dl>
