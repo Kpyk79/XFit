@@ -4,7 +4,7 @@
    свіжість (кеш — лише запасний варіант офлайн), тож оновлення сайту
    видно одразу. Бібліотеки з CDN мають версію в адресі — їх беремо з
    кешу. Запити до Supabase, EmailJS та інших сайтів не чіпаємо. */
-const CACHE = 'xfit-v30'; // змінюй версію, коли міняєш сам sw.js
+const CACHE = 'xfit-v31'; // змінюй версію, коли міняєш сам sw.js
 const CORE = [
   './',
   'index.html',
@@ -51,6 +51,8 @@ self.addEventListener('fetch', (event) => {
   // = браузер питає сервер, чи файл змінився; якщо ні — відповідь миттєва)
   if (sameOrigin) {
     const isPage = req.mode === 'navigate';
+    // сторінки в підпапках (тимчасові сторінки тощо) не чіпаємо — їх віддає сервер
+    if (isPage && /^\/[^/]+\//.test(url.pathname)) return;
     // кожна сторінка кешується окремо (без ?source=… та #…)
     const page = url.pathname.split('/').pop() || 'index.html';
     const key = isPage ? page : req;
