@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Таблички XFit — вибір фраз</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#39ff6a;--bg:#060806;--panel:#101310;--line:#232a23;--ink:#f4f6f4;--mut:#9aa39a}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 120px}
+header{display:flex;align-items:center;gap:12px;margin:8px 0 18px}.logo{height:30px;width:auto}
+h1{font:900 26px/1.1 Unbounded;margin:6px 0 10px}.intro{color:#c9d1c9;line-height:1.55;font-size:15px}
+.prog{position:sticky;top:0;z-index:5;background:rgba(6,8,6,.92);backdrop-filter:blur(8px);padding:10px 0;margin:14px 0 4px;border-bottom:1px solid var(--line)}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--g);transition:width .25s}
+.prog small{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+.qh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.qh .n{font:700 12px Inter;color:var(--g);letter-spacing:.12em}.qh h2{font:700 16px Inter}
+.ico{flex:none;width:46px;height:46px;border-radius:12px;border:2px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center}.ico svg{width:26px;height:26px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opt{position:relative;cursor:pointer;border:2px solid var(--line);border-radius:14px;background:#fff;color:#0b0d0b;padding:12px 8px;text-align:center;min-height:86px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:900 13px/1.15 Unbounded;transition:border-color .15s,transform .15s}
+.opt .g{color:#14a83e}.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt:has(input:checked){border-color:var(--g);box-shadow:0 0 0 3px rgba(57,255,106,.35)}
+.opt:has(input:checked)::after{content:"✓";position:absolute;top:6px;right:8px;width:20px;height:20px;border-radius:50%;background:var(--g);color:#04140a;font:700 12px/20px Inter}
+.own{display:flex;gap:8px;margin-top:10px;align-items:center}.own label{display:flex;align-items:center;gap:8px;font-size:14px;color:#c9d1c9;cursor:pointer;white-space:nowrap}
+.own input[type=text]{flex:1;min-width:0;height:42px;border-radius:12px;border:1px solid var(--line);background:#0b0e0b;color:var(--ink);padding:0 12px;font:500 15px Inter}
+.own input[type=text]:focus{outline:2px solid var(--g);border-color:transparent}
+.skip{margin-top:8px;font-size:13.5px;color:var(--mut);display:flex;align-items:center;gap:8px;cursor:pointer}
+input[type=radio]{accent-color:var(--g);width:18px;height:18px}
+.extra textarea,.who input{width:100%;border-radius:12px;border:1px solid var(--line);background:#0b0e0b;color:var(--ink);padding:12px;font:500 15px Inter}
+.extra textarea{min-height:90px;resize:vertical}.who input{height:44px}
+.lbl{display:block;font-weight:600;margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 20px;border-radius:14px;border:0;font:700 15px Inter;cursor:pointer;text-decoration:none}
+.btn-pri{background:var(--g);color:#04140a}.btn-sec{background:#1a201a;color:var(--ink);border:1px solid var(--line)}
+.done{display:none}.done.on{display:block}.sum{white-space:pre-wrap;background:#0b0e0b;border:1px solid var(--line);border-radius:14px;padding:14px;font:500 14px/1.6 Inter;margin:12px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px}.err{color:#ffb020;font-size:14px;margin-top:10px;min-height:18px}
+@media(max-width:560px){.opts{grid-template-columns:1fr}.opt{min-height:64px;flex-direction:row;gap:6px;font-size:13.5px}h1{font-size:22px}}
+</style></head><body><div class="wrap">
+<header><svg viewBox="314 60 792 435" class="logo" role="img" aria-label="XFit"><path fill="#39ff6a" d="M 845 69 Q 845 66 842 66 L 727 66 Q 721 66 716.8 70.2 L 574.1 212.9 Q 570 217 564.5 215 L 564.5 215 Q 559 213 556.4 207.8 L 535.7 166.4 Q 533 161 527 161 L 436 161 Q 430 161 432.8 166.3 L 495.2 284.7 Q 498 290 496.7 295.9 L 496.3 298.1 Q 495 304 490.8 308.2 L 321.8 477.2 Q 320 479 320 481.5 L 320 481.5 Q 320 484 322.5 484 L 420 484 Q 426 484 430.2 479.7 L 532.8 374.3 Q 537 370 539.9 375.2 L 599.1 480.8 Q 602 486 608 486 L 656 486 Q 662 486 663.4 480.2 L 676.6 425.8 Q 678 420 675.1 414.8 L 616.9 310.2 Q 614 305 618.2 300.7 L 842.9 74.1 Q 845 72 845 69 Z"/><path fill="#f4f6f4" d="M 735.7 242.9 Q 737 237 743 237 L 884 237 Q 890 237 888.8 242.9 L 882.2 276.1 Q 881 282 875 282 L 786 282 Q 780 282 778.7 287.9 L 767.3 338.1 Q 766 344 772 344 L 845 344 Q 851 344 849.8 349.9 L 843.2 384.1 Q 842 390 836 390 L 762 390 Q 756 390 754.7 395.9 L 735.3 483.1 Q 734 489 728 489 L 687 489 Q 681 489 682.3 483.1 Z M 899.7 311.9 Q 901 306 907 306 L 946 306 Q 952 306 950.7 311.9 L 912.3 483.1 Q 911 489 905 489 L 866 489 Q 860 489 861.3 483.1 Z M 910.8 242.9 Q 912 237 918 237 L 960 237 Q 966 237 964.8 242.9 L 958.2 277.1 Q 957 283 951 283 L 909 283 Q 903 283 904.2 277.1 Z M 1010.5 266.8 Q 1012 261 1018 261 L 1056 261 Q 1062 261 1060.7 266.9 L 1053.3 299.1 Q 1052 305 1058 305 L 1093 305 Q 1099 305 1097.6 310.8 L 1090.4 342.2 Q 1089 348 1083 348 L 1049 348 Q 1043 348 1041.8 353.9 L 1027.5 422.7 Q 1026.1 433.6 1026.3 435.4 Q 1027.3 440.4 1028 441.7 Q 1030.7 445.2 1031.9 446 Q 1036.3 448 1037.9 448.4 Q 1044 449 1046.1 449 L 1065 449 Q 1071 449 1069.7 454.9 L 1063.3 483.1 Q 1062 489 1056 489 L 1016.3 489 Q 1003.3 488.5 999.5 487.8 Q 989.1 484.6 986.3 482.9 Q 979 476.8 977.3 474.1 Q 973.1 465 972.4 461.6 Q 971.3 449.3 971.6 445.2 Q 972 440 972.9 435.4 L 988.8 353.9 Q 990 348 984 348 L 972 348 Q 966 348 967.2 342.1 L 973.8 310.9 Q 975 305 981 305 L 995 305 Q 1001 305 1002.5 299.2 Z"/></svg></header>
+<h1>Таблички для залу: оберіть фрази</h1>
+<p class="intro">Для кожної таблички оберіть фразу, яку відвідувачі зрозуміють найшвидше, або напишіть свою (2–3 слова). Якщо табличка не потрібна — позначте це. Наприкінці натисніть «Готово» й надішліть результат власнику.</p>
+<div class="prog"><div class="bar"><i id="pb"></i></div><small id="pt">0 з 12</small></div>
+<form id="f"></form>
+<div class="q who"><label class="lbl" for="who">Ваше ім’я</label><input id="who" placeholder="Напр. Олена, адміністратор Подільська" autocomplete="name"></div>
+<div class="q extra"><label class="lbl" for="extra">Яких табличок не вистачає? (необов’язково)</label><textarea id="extra" placeholder="Напр. «Не тримай телефон на тренажері»"></textarea></div>
+<div style="margin-top:18px"><button class="btn btn-pri" id="go" type="button" style="width:100%">Готово — показати результат</button><div class="err" id="err"></div></div>
+<section class="done q" id="done"><h2 style="font:900 20px Unbounded">Дякуємо!</h2><p class="intro" style="margin-top:6px">Надішліть результат власнику залу одним із способів:</p>
+<div class="sum" id="sum"></div>
+<div class="acts"><button class="btn btn-pri" id="share" type="button">Надіслати</button><a class="btn btn-sec" id="tg" target="_blank" rel="noopener">Telegram</a><a class="btn btn-sec" id="vb">Viber</a><button class="btn btn-sec" id="copy" type="button">Скопіювати</button></div></section>
+</div>
+<script>
+const DATA=[{"icon": "<path d=\"M14.4 14.4 9.6 9.6\" />\n  <path d=\"M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z\" />\n  <path d=\"m21.5 21.5-1.4-1.4\" />\n  <path d=\"M3.9 3.9 2.5 2.5\" />\n  <path d=\"M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z\" />", "topic": "Гантелі й диски після тренування", "opts": ["ПОВЕРНИ|НА МІСЦЕ", "ПОКЛАДИ|НА МІСЦЕ", "ПРИБЕРИ|ЗА СОБОЮ"]}, {"icon": "<path d=\"M3 3h.01\" />\n  <path d=\"M7 5h.01\" />\n  <path d=\"M11 7h.01\" />\n  <path d=\"M3 7h.01\" />\n  <path d=\"M7 9h.01\" />\n  <path d=\"M3 11h.01\" />\n  <rect width=\"4\" height=\"4\" x=\"15\" y=\"5\" />\n  <path d=\"m19 9 2 2v10c0 .6-.4 1-1 1h-6c-.6 0-1-.4-1-1V11l2-2\" />\n  <path d=\"m13 14 8-2\" />\n  <path d=\"m13 19 8-2\" />", "topic": "Чистота тренажерів", "opts": ["ПРОТРИ|ПІСЛЯ СЕБЕ", "ПРОТРИ|ТРЕНАЖЕР", "ЗАЛИШ|ЧИСТИМ"]}, {"icon": "<path d=\"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z\"/><path d=\"M5 4a3 3 0 0 0-3 3v3h3\"/><path d=\"M8 14h8M8 17h8\"/>", "topic": "Рушник на лаві чи тренажері", "opts": ["ПОСТЕЛИ|РУШНИК", "РУШНИК|НА ЛАВУ", "ТРЕНУЙСЯ|З РУШНИКОМ"]}, {"icon": "<circle cx=\"12\" cy=\"5\" r=\"3\" />\n  <path d=\"M6.5 8a2 2 0 0 0-1.905 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.925-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z\" />", "topic": "Гриф після вправи", "opts": ["ЗНІМИ|ДИСКИ", "РОЗБЕРИ|ГРИФ", "ЗВІЛЬНИ|ГРИФ"]}, {"icon": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\" />\n  <path d=\"M7 11V7a5 5 0 0 1 10 0v4\" />", "topic": "Замки на грифі", "opts": ["ЗАМКИ|НА ГРИФ", "ФІКСУЙ|ДИСКИ", "ЗАМКИ —|ЗАВЖДИ"]}, {"icon": "<path d=\"M12 17V3\" />\n  <path d=\"m6 11 6 6 6-6\" />\n  <path d=\"M19 21H5\" />", "topic": "Не кидати вагу", "opts": ["НЕ КИДАЙ|ВАГУ", "ОПУСКАЙ|ПЛАВНО", "БЕЗ|КИДКІВ"]}, {"icon": "<path d=\"M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14\" />\n  <path d=\"m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\" />\n  <path d=\"m2 13 6 6\" />", "topic": "Страховка на важких підходах", "opts": ["ПОПРОСИ|СТРАХОВКУ", "ВАЖКО? —|КЛИЧ СТРАХОВКУ", "НЕ ЖМИ|САМ"]}, {"icon": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />", "topic": "Шпилька чи фіксатор на тренажері", "opts": ["ПЕРЕВІР|ФІКСАТОР", "ПЕРЕВІР|ШПИЛЬКУ", "ШПИЛЬКА|НА МІСЦІ?"]}, {"icon": "<path d=\"M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z\" />\n  <path d=\"M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97\" />", "topic": "Вода під час тренування", "opts": ["ПИЙ|ВОДУ", "НЕ ЗАБУВАЙ|ПИТИ", "ВОДА —|ТВОЄ ПАЛИВО"]}, {"icon": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "topic": "Розминка перед тренуванням", "opts": ["СПЕРШУ|РОЗМИНКА", "РОЗІГРІЙСЯ|СПОЧАТКУ", "РОЗМИНКА|5 ХВИЛИН"]}, {"icon": "<path d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z\" />\n  <path d=\"M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z\" />\n  <path d=\"M16 17h4\" />\n  <path d=\"M4 13h4\" />", "topic": "Змінне взуття", "opts": ["ЗМІННЕ|ВЗУТТЯ", "ЧИСТЕ|ВЗУТТЯ", "ПЕРЕВЗУЙСЯ|БУДЬ ЛАСКА"]}, {"icon": "<path d=\"m17 2 4 4-4 4\" />\n  <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" />\n  <path d=\"m7 22-4-4 4-4\" />\n  <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" />", "topic": "Ділитися тренажером", "opts": ["ЧЕРГУЙСЯ|ПІДХОДАМИ", "ДІЛИСЬ|ТРЕНАЖЕРОМ", "ВІДПОЧИВАЄШ —|ПОСТУПИСЬ"]}];
+const KEY='xfit_signs_test_v1';
+const f=document.getElementById('f');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.innerHTML=DATA.map((d,i)=>`<section class="q" data-i="${i}"><div class="qh"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d.icon}</svg></div><div><div class="n">ТАБЛИЧКА ${i+1}</div><h2>${esc(d.topic)}</h2></div></div>
+<div class="opts">${d.opts.map((o,k)=>{const [a,b]=o.split('|');return `<label class="opt"><input type="radio" name="s${i}" value="${esc(a+' '+b)}"><span>${esc(a)}</span><span class="g">${esc(b)}</span></label>`}).join('')}</div>
+<div class="own"><label><input type="radio" name="s${i}" value="__own">Свій варіант:</label><input type="text" data-own="${i}" maxlength="40" placeholder="2–3 слова"></div>
+<label class="skip"><input type="radio" name="s${i}" value="__skip">Ця табличка не потрібна</label></section>`).join('');
+function state(){const s={};DATA.forEach((d,i)=>{const r=f.querySelector(`input[name=s${i}]:checked`);s[i]={v:r?r.value:'',own:f.querySelector(`[data-own="${i}"]`).value}});return s}
+function answer(i,s){const x=s[i];if(!x.v)return '';if(x.v==='__skip')return '— не потрібна';if(x.v==='__own')return x.own.trim()?('свій: '+x.own.trim().toUpperCase()):'';return x.v}
+function upd(){const s=state();const n=DATA.filter((d,i)=>answer(i,s)).length;document.getElementById('pb').style.width=(n/DATA.length*100)+'%';document.getElementById('pt').textContent=`${n} з ${DATA.length}`;
+  try{localStorage.setItem(KEY,JSON.stringify({s,who:document.getElementById('who').value,extra:document.getElementById('extra').value}))}catch(e){}}
+f.addEventListener('change',upd);
+f.addEventListener('input',e=>{if(e.target.dataset.own!==undefined){const r=f.querySelector(`input[name=s${e.target.dataset.own}][value=__own]`);if(e.target.value.trim())r.checked=true}upd()});
+['who','extra'].forEach(id=>document.getElementById(id).addEventListener('input',upd));
+try{const sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){Object.entries(sv.s).forEach(([i,x])=>{f.querySelector(`[data-own="${i}"]`).value=x.own||'';if(x.v){const r=[...f.querySelectorAll(`input[name=s${i}]`)].find(r=>r.value===x.v);if(r)r.checked=true}});document.getElementById('who').value=sv.who||'';document.getElementById('extra').value=sv.extra||''}}catch(e){}
+upd();
+let text='';
+document.getElementById('go').addEventListener('click',()=>{const s=state();const miss=DATA.map((d,i)=>answer(i,s)?0:i+1).filter(Boolean);const err=document.getElementById('err');
+  if(miss.length){err.textContent='Ще не обрано: табличка '+miss.join(', ');document.querySelector(`[data-i="${miss[0]-1}"]`).scrollIntoView({behavior:'smooth',block:'center'});return}
+  err.textContent='';const who=document.getElementById('who').value.trim();const extra=document.getElementById('extra').value.trim();
+  text='Таблички XFit — вибір фраз'+(who?' ('+who+')':'')+'\n\n'+DATA.map((d,i)=>`${i+1}. ${d.topic}: ${answer(i,s)}`).join('\n')+(extra?'\n\nЩе потрібні: '+extra:'');
+  document.getElementById('sum').textContent=text;const u=encodeURIComponent(text);
+  document.getElementById('tg').href='https://t.me/share/url?url='+encodeURIComponent(location.href)+'&text='+u;document.getElementById('vb').href='viber://forward?text='+u;
+  const dn=document.getElementById('done');dn.classList.add('on');dn.scrollIntoView({behavior:'smooth'})});
+document.getElementById('share').addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:'Таблички XFit',text});return}catch(e){if(e.name==='AbortError')return}}copy()});
+async function copy(){try{await navigator.clipboard.writeText(text);document.getElementById('copy').textContent='Скопійовано ✓'}catch(e){}}
+document.getElementById('copy').addEventListener('click',copy);
+</script></body></html>
